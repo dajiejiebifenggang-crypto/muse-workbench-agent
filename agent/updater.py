@@ -9,7 +9,7 @@ import hashlib, json, os, subprocess, sys, urllib.request
 from pathlib import Path
 
 REPO = "dajiejiebifenggang-crypto/muse-workbench-agent"
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
 
 def _get(url: str) -> bytes:

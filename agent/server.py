@@ -15,6 +15,7 @@ import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -22,6 +23,31 @@ from agent.actions import ActionError, Desktop  # noqa: E402
 from agent.security import AuditLog, ConsentManager, RateLimiter, hash_token, new_pairing_token, verify_token  # noqa: E402
 
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+
+
+def _asset_candidates(*parts: str) -> list[Path]:
+    """Where a bundled asset may live, in order.
+
+    PyInstaller --add-data layout varies with how the build was invoked
+    (repo root vs nested folder), so probe every plausible root, then fall
+    back to the copy embedded in agent/_assets.py.
+    """
+    roots = [ROOT, Path(__file__).resolve().parent.parent,
+             Path(sys.executable).resolve().parent, Path.cwd()]
+    seen, out = set(), []
+    for r in roots:
+        c = r.joinpath(*parts)
+        if str(c) not in seen:
+            seen.add(str(c)); out.append(c)
+    return out
+
+
+def load_index_html() -> bytes:
+    for c in _asset_candidates("workbench", "index.html"):
+        if c.is_file():
+            return c.read_bytes()
+    from agent import _assets
+    return _assets.index_html()
 HOME_DIR = Path.home() / ".muse-workbench"
 
 
@@ -43,10 +69,11 @@ def load_or_create_token_hash() -> tuple[str, str | None]:
 
 
 def load_skills() -> list[dict]:
-    path = ROOT / "skills" / "skills.json"
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return []
+    for c in _asset_candidates("skills", "skills.json"):
+        if c.is_file():
+            return json.loads(c.read_text(encoding="utf-8"))
+    from agent import _assets
+    return _assets.skills()
 
 
 class Agent:
@@ -96,6 +123,7 @@ def make_handler(agent: Agent):
             self._send(204, {})
 
         def do_GET(self):
+            self.path = urlparse(self.path).path
             if self.path == "/health":
                 return self._send(200, {"ok": True, "backend": agent.desktop.backend,
                                         "skills": len(agent.skills)})
@@ -106,18 +134,17 @@ def make_handler(agent: Agent):
                     return self._send(401, {"error": "需要有效控制会话"})
                 return self._send(200, {"audit": agent.audit.tail(50)})
             if self.path in {"/", "/index.html"}:
-                page = ROOT / "workbench" / "index.html"
-                if page.exists():
-                    data = page.read_bytes()
-                    self.send_response(200)
-                    self.send_header("Content-Type", "text/html; charset=utf-8")
-                    self.send_header("Content-Length", str(len(data)))
-                    self.end_headers()
-                    self.wfile.write(data)
-                    return
+                data = load_index_html()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
             return self._send(404, {"error": "not found"})
 
         def do_POST(self):
+            self.path = urlparse(self.path).path
             try:
                 if not agent.limiter.allow():
                     return self._send(429, {"error": "请求太频繁"})

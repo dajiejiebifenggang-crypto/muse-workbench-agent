@@ -78,3 +78,9 @@ MIT。PyAutoGUI / Pillow 为其各自许可证。仅限在自己的设备上、�
 Windows exe直链（GitHub云端编译，启动自动查更新）：https://github.com/dajiejiebifenggang-crypto/muse-workbench-agent/releases/latest/download/MuseWorkbench.exe
 
 双击运行自动打开工作台 http://127.0.0.1:8765/ ，首次显示配对令牌请保存。更新GitHub代码打新标签即自动编译新版，exe启动自动升级。
+
+## v1.2.1 修复：打开 127.0.0.1:8765 显示 {"error":"not found"}
+v1.2.0 云端编译漏打包 workbench/skills。v1.2.1 把工作台页面和技能库
+嵌入代码（agent/_assets.py）兜底，workflow 强制 --add-data 并加冒烟测试
+（exe 必须能打开 / 且 skills>=1 才发布）。旧 exe 启动会自动升级到新版；
+若没自动升级，重新下载 Release 的 MuseWorkbench.exe 覆盖即可。
