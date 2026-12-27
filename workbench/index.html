@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse 工作台 · 本人授权控制</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#2f81f7;--bad:#f85149;--ok:#3fb950}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt)}
+header{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+h1{font-size:19px;margin:0}.badge{color:var(--mut);font-size:13px}
+main{display:grid;grid-template-columns:300px 1fr 320px;gap:14px;padding:14px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:15px;margin:0 0 10px}input,textarea,select{width:100%;background:#0d1117;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px;margin:5px 0}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 13px;cursor:pointer;margin:4px 4px 4px 0}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+button.stop{background:var(--bad);font-weight:700}
+.small{font-size:12px;color:var(--mut);line-height:1.6}
+.skill{border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;cursor:pointer}
+.skill b{font-size:13px}.skill span{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+#log{white-space:pre-wrap;font:12px ui-monospace,monospace;max-height:300px;overflow:auto}
+#shot{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pad button{padding:14px 0}
+.ok{color:var(--ok)}.err{color:var(--bad)}
+</style></head><body>
+<header><h1>Muse 工作台</h1><span class="badge">本人授权 · 本地代理 · 可紧急停止 · 不存密码</span>
+<span id="health" class="badge">代理未连接</span>
+<button class="stop" onclick="emergencyStop()">紧急停止</button></header>
+<main>
+<section>
+ <div class="card"><h2>1. 配对授权</h2>
+  <div class="small">先在自己电脑运行代理，配对令牌只在本地窗口显示一次。同意码也只显示在本地窗口，证明是本人操作。</div>
+  <input id="token" type="password" placeholder="配对令牌 mw_...（不保存）" autocomplete="off">
+  <button onclick="challenge()">获取同意码</button>
+  <input id="code" inputmode="numeric" placeholder="输入本地窗口的6位同意码">
+  <button onclick="confirmSession()">确认授权30分钟</button>
+  <div id="authState" class="small">未授权</div>
+ </div>
+ <div class="card"><h2>多 Muse 账号（只登记，不存密码）</h2>
+  <input id="acctName" placeholder="账号备注，如 主账号/备用1">
+  <button class="ghost" onclick="addAccount()">登记</button>
+  <button class="ghost" onclick="exportContext()">导出上下文交接包</button>
+  <div id="accounts" class="small"></div>
+  <div class="small">额度用完：在 Muse 里手动切账号，再导入交接包续跑。工作台读不到真实额度、不能替你登录。</div>
+ </div>
+</section>
+<section>
+ <div class="card"><h2>2. 任务</h2>
+  <input id="taskTitle" placeholder="任务标题">
+  <textarea id="taskBody" rows="5" placeholder="要 Muse 做什么？选右侧技能会自动填入提示词"></textarea>
+  <button onclick="saveTask()">保存任务</button>
+  <div id="tasks" class="small"></div>
+ </div>
+ <div class="card"><h2>3. 鼠标键盘（授权后）</h2>
+  <div class="pad">
+   <button class="ghost" onclick="nudge(-80,-80)">↖</button><button class="ghost" onclick="nudge(0,-80)">↑</button><button class="ghost" onclick="nudge(80,-80)">↗</button>
+   <button class="ghost" onclick="nudge(-80,0)">←</button><button onclick="act({type:'click'})">左键点击</button><button class="ghost" onclick="nudge(80,0)">→</button>
+   <button class="ghost" onclick="nudge(-80,80)">↙</button><button class="ghost" onclick="nudge(0,80)">↓</button><button class="ghost" onclick="nudge(80,80)">↘</button>
+  </div>
+  <button class="ghost" onclick="act({type:'double_click'})">双击</button>
+  <button class="ghost" onclick="act({type:'right_click'})">右键</button>
+  <button class="ghost" onclick="act({type:'scroll',amount:-500})">下滚</button>
+  <button class="ghost" onclick="act({type:'scroll',amount:500})">上滚</button>
+  <button class="ghost" onclick="shot()">截图</button>
+  <input id="typeText" placeholder="要输入的文字（不要输密码）">
+  <button class="ghost" onclick="act({type:'type',text:document.getElementById('typeText').value})">输入文字</button>
+  <button class="ghost" onclick="act({type:'key',keys:['enter']})">回车</button>
+  <button class="ghost" onclick="act({type:'open_app',name:'notepad'})">打开记事本</button>
+  <div style="margin-top:10px"><img id="shot" alt="截图将显示在这里"></div>
+ </div>
+</section>
+<section>
+ <div class="card"><h2>技能库</h2>
+  <input id="skillQ" placeholder="搜索技能" oninput="renderSkills()">
+  <div id="skills"></div>
+ </div>
+ <div class="card"><h2>日志</h2><div id="log"></div></div>
+</section>
+</main>
+<script>
+let session="", challengeId="", pos={x:960,y:540}, allSkills=[];
+const $=id=>document.getElementById(id);
+function log(m,cls=""){const el=$("log");el.innerHTML+=`<span class="${cls}">${new Date().toLocaleTimeString()} ${m}</span>\n`;el.scrollTop=el.scrollHeight}
+async function api(path,opts={}){
+  const r=await fetch(path,{...opts,headers:{"Content-Type":"application/json",
+    "X-Agent-Token":$("token").value.trim(),"X-Session-Token":session,...(opts.headers||{})}});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||("HTTP "+r.status));
+  return data;
+}
+async function health(){try{const d=await api("/health");$("health").textContent=`代理已连接 · ${d.backend} · ${d.skills}技能`;log("代理连接正常","ok")}
+ catch(e){$("health").textContent="代理未连接";log("代理未连接：先在电脑运行 python -m agent.server","err")}}
+async function challenge(){try{const d=await api("/session/challenge",{method:"POST",body:"{}"});
+ challengeId=d.challenge_id;log("同意码已显示在电脑本地窗口，2分钟内输入")}catch(e){log(e.message,"err")}}
+async function confirmSession(){try{const d=await api("/session/confirm",{method:"POST",
+ body:JSON.stringify({challenge_id:challengeId,code:$("code").value.trim()})});
+ session=d.session_token;$("authState").innerHTML='<span class="ok">已授权30分钟</span>';log("授权成功","ok");
+ const p=await api("/action",{method:"POST",body:JSON.stringify({type:"position"})});pos=p.result;
+ }catch(e){log(e.message,"err")}}
+async function act(body){if(!session)return log("先完成授权","err");
+ try{const d=await api("/action",{method:"POST",body:JSON.stringify(body)});log(body.type+" 完成","ok");return d}
+ catch(e){log(e.message,"err")}}
+async function nudge(dx,dy){pos.x+=dx;pos.y+=dy;await act({type:"move",x:pos.x,y:pos.y})}
+async function shot(){const d=await act({type:"screenshot"});
+ if(d&&d.result.png_base64)$("shot").src="data:image/png;base64,"+d.result.png_base64}
+async function emergencyStop(){try{await api("/stop",{method:"POST",body:"{}"});session="";
+ $("authState").textContent="已紧急停止";log("所有会话已撤销","err")}catch(e){log(e.message,"err")}}
+function tasks(){return JSON.parse(localStorage.getItem("mw_tasks")||"[]")}
+function saveTask(){const t=tasks();t.unshift({title:$("taskTitle").value,body:$("taskBody").value,at:Date.now()});
+ localStorage.setItem("mw_tasks",JSON.stringify(t));renderTasks();log("任务已保存（上下文不绑账号）")}
+function renderTasks(){$("tasks").innerHTML=tasks().map(t=>`<div class="skill"><b>${t.title||"未命名"}</b><span>${t.body}</span></div>`).join("")}
+function accounts(){return JSON.parse(localStorage.getItem("mw_accounts")||"[]")}
+function addAccount(){const a=accounts();a.push({name:$("acctName").value||("账号"+(a.length+1)),quota:"未知"});
+ localStorage.setItem("mw_accounts",JSON.stringify(a));renderAccounts()}
+function renderAccounts(){$("accounts").innerHTML=accounts().map((a,i)=>
+ `<div class="skill"><b>${a.name}</b><span>额度：${a.quota} <a href="#" onclick="markUsed(${i});return false">标记用完</a></span></div>`).join("")}
+function markUsed(i){const a=accounts();a[i].quota="已用完（手动标记）";localStorage.setItem("mw_accounts",JSON.stringify(a));renderAccounts();
+ log("已标记，切到备用账号后导入交接包续跑")}
+function exportContext(){const pack={tasks:tasks(),accounts:accounts(),exported_at:new Date().toISOString()};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(pack,null,2)],{type:"application/json"}));
+ a.download="muse-context-pack.json";a.click()}
+async function loadSkills(){try{allSkills=(await api("/skills")).skills}catch(e){allSkills=[]}renderSkills()}
+function renderSkills(){const q=$("skillQ").value.trim();
+ $("skills").innerHTML=allSkills.filter(s=>!q||(s.category+s.name+s.description).includes(q))
+ .map(s=>`<div class="skill" onclick="useSkill('${s.id}')"><b>${s.category} · ${s.name}</b><span>${s.description}</span></div>`).join("")}
+function useSkill(id){const s=allSkills.find(x=>x.id===id);if(s){$("taskBody").value=s.prompt;log("已选技能："+s.name)}}
+health();loadSkills();renderTasks();renderAccounts();
+</script></body></html>

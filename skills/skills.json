@@ -1,0 +1,282 @@
+[
+  {
+    "id": "skill-01",
+    "category": "赚钱变现",
+    "name": "闲鱼接单",
+    "description": "服务器/AI/App服务上架文案定价咨询话术",
+    "prompt": "使用「闲鱼接单」技能：服务器/AI/App服务上架文案定价咨询话术。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-02",
+    "category": "赚钱变现",
+    "name": "抖音引流",
+    "description": "每天2条AI视频选题钩子完播优化",
+    "prompt": "使用「抖音引流」技能：每天2条AI视频选题钩子完播优化。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-03",
+    "category": "赚钱变现",
+    "name": "维护复购",
+    "description": "月运维套餐巡检续费提醒",
+    "prompt": "使用「维护复购」技能：月运维套餐巡检续费提醒。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-04",
+    "category": "赚钱变现",
+    "name": "私域承接",
+    "description": "主动咨询承接不批量私信",
+    "prompt": "使用「私域承接」技能：主动咨询承接不批量私信。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-05",
+    "category": "短视频",
+    "name": "AI配音剪辑",
+    "description": "双人配音字幕垫乐推镜竖屏",
+    "prompt": "使用「AI配音剪辑」技能：双人配音字幕垫乐推镜竖屏。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-06",
+    "category": "短视频",
+    "name": "完播优化",
+    "description": "前2秒钩子循环结尾评论二选一",
+    "prompt": "使用「完播优化」技能：前2秒钩子循环结尾评论二选一。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-07",
+    "category": "短视频",
+    "name": "热点选题",
+    "description": "Facebook X Ins YouTube TikTok热点排名原创改编",
+    "prompt": "使用「热点选题」技能：Facebook X Ins YouTube TikTok热点排名原创改编。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-08",
+    "category": "短视频",
+    "name": "数据复盘",
+    "description": "播放完播点赞评论分享迭代",
+    "prompt": "使用「数据复盘」技能：播放完播点赞评论分享迭代。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-09",
+    "category": "服务器",
+    "name": "sing-box节点",
+    "description": "HY2 SS REALITY AnyTLS搭建调优",
+    "prompt": "使用「sing-box节点」技能：HY2 SS REALITY AnyTLS搭建调优。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-10",
+    "category": "服务器",
+    "name": "Xray节点",
+    "description": "VLESS WS TLS REALITY配置",
+    "prompt": "使用「Xray节点」技能：VLESS WS TLS REALITY配置。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-11",
+    "category": "服务器",
+    "name": "DNS分流",
+    "description": "mosdns精准命中防污染防泄露",
+    "prompt": "使用「DNS分流」技能：mosdns精准命中防污染防泄露。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-12",
+    "category": "服务器",
+    "name": "晚高峰检测",
+    "description": "延迟抖动丢包带宽回程判断",
+    "prompt": "使用「晚高峰检测」技能：延迟抖动丢包带宽回程判断。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-13",
+    "category": "服务器",
+    "name": "BBR调优",
+    "description": "fq pacing缓冲MTU",
+    "prompt": "使用「BBR调优」技能：fq pacing缓冲MTU。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-14",
+    "category": "服务器",
+    "name": "NodePass中转",
+    "description": "主控面板转发实时检测",
+    "prompt": "使用「NodePass中转」技能：主控面板转发实时检测。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-15",
+    "category": "服务器",
+    "name": "订阅生成",
+    "description": "Clash Base64订阅逐条验证",
+    "prompt": "使用「订阅生成」技能：Clash Base64订阅逐条验证。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-16",
+    "category": "VPN客户端",
+    "name": "mihomo单内核",
+    "description": "配置生成规则集看门狗",
+    "prompt": "使用「mihomo单内核」技能：配置生成规则集看门狗。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-17",
+    "category": "VPN客户端",
+    "name": "FlClash改版",
+    "description": "品牌图标版本发布直链",
+    "prompt": "使用「FlClash改版」技能：品牌图标版本发布直链。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-18",
+    "category": "VPN客户端",
+    "name": "网络动态调优",
+    "description": "WiFi移动电信联通抖动切换",
+    "prompt": "使用「网络动态调优」技能：WiFi移动电信联通抖动切换。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-19",
+    "category": "VPN客户端",
+    "name": "规则集更新",
+    "description": "Clash规则12集缓存回退",
+    "prompt": "使用「规则集更新」技能：Clash规则12集缓存回退。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-20",
+    "category": "App开发",
+    "name": "Android原生",
+    "description": "Java Kotlin打包签名覆盖装",
+    "prompt": "使用「Android原生」技能：Java Kotlin打包签名覆盖装。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-21",
+    "category": "App开发",
+    "name": "Windows桌面",
+    "description": "安装器内核端口自愈",
+    "prompt": "使用「Windows桌面」技能：安装器内核端口自愈。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-22",
+    "category": "App开发",
+    "name": "聊天App",
+    "description": "自有账号后端管理员群聊",
+    "prompt": "使用「聊天App」技能：自有账号后端管理员群聊。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-23",
+    "category": "App开发",
+    "name": "GitHub发布",
+    "description": "Release资产核对旧版保留",
+    "prompt": "使用「GitHub发布」技能：Release资产核对旧版保留。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-24",
+    "category": "AI/IT",
+    "name": "AI自动化接单",
+    "description": "部署工作流机器人定制",
+    "prompt": "使用「AI自动化接单」技能：部署工作流机器人定制。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-25",
+    "category": "AI/IT",
+    "name": "网站搭建",
+    "description": "落地页工作台全栈应用",
+    "prompt": "使用「网站搭建」技能：落地页工作台全栈应用。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-26",
+    "category": "AI/IT",
+    "name": "代码审查",
+    "description": "bug定位测试重构",
+    "prompt": "使用「代码审查」技能：bug定位测试重构。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-27",
+    "category": "AI/IT",
+    "name": "技能进化",
+    "description": "GitHub审查安装本地技能",
+    "prompt": "使用「技能进化」技能：GitHub审查安装本地技能。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-28",
+    "category": "学习",
+    "name": "全方位学习",
+    "description": "学术维基视频平台每日主题",
+    "prompt": "使用「全方位学习」技能：学术维基视频平台每日主题。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-29",
+    "category": "学习",
+    "name": "股票基金教育",
+    "description": "风险教育不荐股不保证收益",
+    "prompt": "使用「股票基金教育」技能：风险教育不荐股不保证收益。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-30",
+    "category": "学习",
+    "name": "科技新闻解读",
+    "description": "原创解读注明来源日期",
+    "prompt": "使用「科技新闻解读」技能：原创解读注明来源日期。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-31",
+    "category": "学习",
+    "name": "军事体育文化",
+    "description": "公开信息整理选题",
+    "prompt": "使用「军事体育文化」技能：公开信息整理选题。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-32",
+    "category": "电脑控制",
+    "name": "鼠标自动化",
+    "description": "移动点击拖拽滚轮坐标校准",
+    "prompt": "使用「鼠标自动化」技能：移动点击拖拽滚轮坐标校准。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-33",
+    "category": "电脑控制",
+    "name": "键盘自动化",
+    "description": "白名单按键输入长度限制",
+    "prompt": "使用「键盘自动化」技能：白名单按键输入长度限制。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-34",
+    "category": "电脑控制",
+    "name": "截图识别",
+    "description": "截图回传人工确认再点击",
+    "prompt": "使用「截图识别」技能：截图回传人工确认再点击。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-35",
+    "category": "电脑控制",
+    "name": "紧急停止",
+    "description": "角落甩鼠会话撤销审计",
+    "prompt": "使用「紧急停止」技能：角落甩鼠会话撤销审计。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-36",
+    "category": "工作台",
+    "name": "多账号上下文",
+    "description": "账号登记额度标记交接包不存密码",
+    "prompt": "使用「多账号上下文」技能：账号登记额度标记交接包不存密码。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-37",
+    "category": "工作台",
+    "name": "任务队列",
+    "description": "优先级技能标签状态筛选",
+    "prompt": "使用「任务队列」技能：优先级技能标签状态筛选。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-38",
+    "category": "工作台",
+    "name": "文件面板",
+    "description": "代码编辑搜索下载审查",
+    "prompt": "使用「文件面板」技能：代码编辑搜索下载审查。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-39",
+    "category": "安全",
+    "name": "授权配对",
+    "description": "令牌哈希同意码会话过期",
+    "prompt": "使用「授权配对」技能：令牌哈希同意码会话过期。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  },
+  {
+    "id": "skill-40",
+    "category": "安全",
+    "name": "审计日志",
+    "description": "动作记录敏感内容脱敏",
+    "prompt": "使用「审计日志」技能：动作记录敏感内容脱敏。先核实事实再动手，未验证不承诺，危险操作先确认。"
+  }
+]
